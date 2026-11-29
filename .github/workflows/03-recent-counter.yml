@@ -1,0 +1,26 @@
+name: Task 3 - Number of recent calls
+
+on:
+  push:
+    paths:
+      - 'src/03-recent-counter.js'
+      - 'tests/03-recent-counter.test.js'
+      - 'src/utils/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/03-recent-counter.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/03-recent-counter.test.js
