@@ -1,0 +1,25 @@
+name: Task 1 - First unique character
+
+on:
+  push:
+    paths:
+      - 'src/01-first-unique-char.js'
+      - 'tests/01-first-unique-char.test.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/01-first-unique-char.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/01-first-unique-char.test.js

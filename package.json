@@ -1,0 +1,14 @@
+{
+  "name": "js_queue",
+  "version": "1.0.0",
+  "description": "Queue tasks solved in JavaScript.",
+  "private": true,
+  "scripts": {
+    "test": "jest"
+  },
+  "author": "Mariia Hula",
+  "type": "commonjs",
+  "devDependencies": {
+    "jest": "^30.5.2"
+  }
+}
