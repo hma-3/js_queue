@@ -1,0 +1,26 @@
+name: Task 2 - Stack using queues
+
+on:
+  push:
+    paths:
+      - 'src/02-stack-using-queues.js'
+      - 'tests/02-stack-using-queues.test.js'
+      - 'src/utils/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/02-stack-using-queues.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/02-stack-using-queues.test.js
