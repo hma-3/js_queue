@@ -1,0 +1,25 @@
+name: Task 8 - Constrained subsequence sum
+
+on:
+  push:
+    paths:
+      - 'src/08-constrained-subsequence-sum.js'
+      - 'tests/08-constrained-subsequence-sum.test.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/08-constrained-subsequence-sum.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/08-constrained-subsequence-sum.test.js
