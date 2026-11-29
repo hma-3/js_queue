@@ -1,0 +1,25 @@
+name: Task 5 - Circular queue
+
+on:
+  push:
+    paths:
+      - 'src/05-circular-queue.js'
+      - 'tests/05-circular-queue.test.js'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/05-circular-queue.yml'
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - run: npm ci
+      - run: npm test -- --runInBand tests/05-circular-queue.test.js
